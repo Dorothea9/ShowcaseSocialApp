@@ -14,12 +14,12 @@ protocol RefreshTokenServiceable: Sendable {
 
 final class RefreshTokenService: RefreshTokenServiceable {
     private let urlSession: URLSession
-    private let authInfoStorageService: AuthInfoStorageService
+    private let authInfoStorageService: AuthInfoStorageServiceable
     private let authNotificationService: AuthNotificationServiceable
 
     init(
         urlSession: URLSession = .shared,
-        authInfoStorageService: AuthInfoStorageService,
+        authInfoStorageService: AuthInfoStorageServiceable,
         authNotificationService: AuthNotificationServiceable
     ) {
         self.urlSession = urlSession

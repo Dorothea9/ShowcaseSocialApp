@@ -52,7 +52,12 @@ private extension UserProfileView {
                     let offset = UserImageLocation.profile.imageSize * 0.35
 
                     Button {
-                        coordinator.goToUploadProfilePhotoScreen(profilePhotoUrl: viewModel.user.profilePhotoUrl)
+                        coordinator.goToUploadProfilePhotoScreen(
+                            profilePhotoUrl: viewModel.user.profilePhotoUrl,
+                            onProfilePhotoChanged: {
+                                viewModel.handleProfilePhotoChanged()
+                            }
+                        )
                     } label: {
                         Image(systemName: "pencil")
                     }

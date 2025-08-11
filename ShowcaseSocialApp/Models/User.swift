@@ -11,7 +11,7 @@ struct User: Identifiable, Codable, Hashable {
     let id: String
     let firstName: String
     let lastName: String
-    let profilePhotoURLString: String?
+    var profilePhotoURLString: String?
 
     enum CodingKeys: String, CodingKey {
         case id, firstName, lastName

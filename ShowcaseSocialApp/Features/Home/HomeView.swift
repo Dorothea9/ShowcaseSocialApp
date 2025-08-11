@@ -75,7 +75,17 @@ struct HomeView: View {
                 Button {
                     coordinator.goToLoggedInUserProfileView()
                 } label: {
-                    Image(systemName: "person")
+                    AsyncImage(url: viewModel.userImageURL) { phase in
+                        switch phase {
+                        case .success(let image):
+                            image
+                                .resizable()
+                                .scaledToFill()
+                                .clipShape(Circle())
+                        default:
+                            Image(systemName: "person")
+                        }
+                    }
                 }
                 .circularButton(style: .circularLight(size: .small, isOnLightBackground: false))
             }

@@ -33,8 +33,8 @@ struct CoordinatorView: View {
                     UserProfileView(usage: .user(user), services: dependencies)
                 case .loggedInUserProfile:
                     UserProfileView(usage: .loggedInUser, services: dependencies)
-                case let .uploadProfilePhoto(profilePhotoUrl):
-                    UploadProfilePhotoView(profilePhotoUrl: profilePhotoUrl, services: dependencies)
+                case let .uploadProfilePhoto(profilePhotoUrl, onProfilePhotoChanged):
+                    UploadProfilePhotoView(profilePhotoUrl: profilePhotoUrl, onProfilePhotoChanged: onProfilePhotoChanged, services: dependencies)
                 }
             }
         }

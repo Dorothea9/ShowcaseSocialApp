@@ -65,4 +65,9 @@ final class UserProfileViewModel: PostsViewModel {
             try await services.userService.getLikedPostsByUser(with: user.id, for: page)
         }
     }
+
+    func handleProfilePhotoChanged() {
+        guard isLoggedInUsersProfile, let user = services.authService.loggedInUser else { return }
+        self.user = user
+    }
 }

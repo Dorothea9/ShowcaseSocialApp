@@ -27,7 +27,24 @@ extension StorageService {
     }
 }
 
-struct AuthInfoStorageService: Sendable {
+protocol HasAuthInfoStorageService: Sendable {
+    var authInfoStorageService: AuthInfoStorageServiceable { get }
+}
+
+protocol AuthInfoStorageServiceable: Sendable {
+    var accessToken: String? { get }
+    var refreshToken: String? { get }
+    var currentUser: User? { get }
+    var currentUserId: String? { get }
+
+    func storeAuthInfo(from authResponse: AuthResponse) throws
+    func clearAuthInfo() throws
+    func updateAccessToken(_ accessToken: String) throws
+    func updateUserInfo(_ user: User) throws
+    func updateProfilePhotoUrlString(_ newUrlString: String?) throws
+}
+
+struct AuthInfoStorageService: AuthInfoStorageServiceable {
     let tokenStorage: TokenStorageService
     let userInfoStorage: UserInfoStorageService
 
@@ -74,6 +91,14 @@ struct AuthInfoStorageService: Sendable {
 
     func updateUserInfo(_ user: User) throws {
         try userInfoStorage.storeUserInfo(user)
+    }
+
+    func updateProfilePhotoUrlString(_ newUrlString: String?) throws {
+        guard var currentUser else {
+            fatalError("Impossible error")
+        }
+        currentUser.profilePhotoURLString = newUrlString
+        try userInfoStorage.storeUserInfo(currentUser)
     }
 }
 

@@ -8,7 +8,8 @@
 import Foundation
 import SwiftUICore
 
-protocol HasAllServices: HasAuthService,
+protocol HasAllServices: HasAuthInfoStorageService,
+                         HasAuthService,
                          HasUserService,
                          HasPostService,
                          HasLikeService,
@@ -16,6 +17,7 @@ protocol HasAllServices: HasAuthService,
                          HasAuthNotificationService {}
 
 final class DependencyContainer: Sendable, HasAllServices, ObservableObject {
+    let authInfoStorageService: AuthInfoStorageServiceable
     let authService: AuthServiceable
     let userService: UserServiceable
     let postService: PostServiceable
@@ -24,7 +26,7 @@ final class DependencyContainer: Sendable, HasAllServices, ObservableObject {
     let authNotificationService: AuthNotificationServiceable
 
     init() {
-        let authInfoStorageService = AuthInfoStorageService()
+        authInfoStorageService = AuthInfoStorageService()
         let authNotificationService = AuthNotificationService()
 
         let refreshTokenService = RefreshTokenService(

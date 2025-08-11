@@ -23,12 +23,12 @@ protocol AuthServiceable: Sendable {
 
 final class AuthService: AuthServiceable {
     private let networkingRepository: NetworkingRepositoryProtocol
-    private let authInfoStorageService: AuthInfoStorageService
+    private let authInfoStorageService: AuthInfoStorageServiceable
     private let authNotificationService: AuthNotificationServiceable
 
     init(
         networkingRepository: NetworkingRepositoryProtocol,
-        authInfoStorageService: AuthInfoStorageService,
+        authInfoStorageService: AuthInfoStorageServiceable,
         authNotificationService: AuthNotificationServiceable
     ) {
         self.networkingRepository = networkingRepository

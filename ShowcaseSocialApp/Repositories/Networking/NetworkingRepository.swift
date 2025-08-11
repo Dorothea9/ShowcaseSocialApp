@@ -14,12 +14,12 @@ protocol NetworkingRepositoryProtocol: Sendable {
 
 final class NetworkingRepository: NetworkingRepositoryProtocol {
     private let urlSession: URLSession
-    private let authInfoStorageService: AuthInfoStorageService
+    private let authInfoStorageService: AuthInfoStorageServiceable
     private let refreshTokenService: RefreshTokenServiceable
 
     init(
         urlSession: URLSession = .shared,
-        authInfoStorageService: AuthInfoStorageService,
+        authInfoStorageService: AuthInfoStorageServiceable,
         refreshTokenService: RefreshTokenServiceable
     ) {
         self.urlSession = urlSession

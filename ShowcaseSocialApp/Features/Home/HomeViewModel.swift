@@ -129,7 +129,6 @@ class PostsViewModel: ObservableObject {
             listInfos[context]?.posts.append(contentsOf: postsResponse.posts)
             listInfos[context]?.canLoadMore = postsResponse.pagination.hasNextPage
             currentPages[context] = nextPage
-
         } catch { // TODO: handle
             print("Error loading more posts: \(error.localizedDescription)")
         }
@@ -149,6 +148,12 @@ class PostsViewModel: ObservableObject {
 
 @MainActor
 final class HomeViewModel: PostsViewModel {
+    typealias Services = HasAuthService & HasPostService & HasLikeService & HasUserService
+
+    var userImageURL: URL? {
+        services.authService.loggedInUser?.profilePhotoUrl
+    }
+
     var listInfo: PostsListModel? {
         get {
             listInfos[.homeFeed]

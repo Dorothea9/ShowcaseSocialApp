@@ -33,8 +33,8 @@ final class Coordinator: ObservableObject {
         path.appendScreen(.loggedInUserProfile)
     }
 
-    func goToUploadProfilePhotoScreen(profilePhotoUrl: URL?) {
-        path.appendScreen(.uploadProfilePhoto(profilePhotoUrl))
+    func goToUploadProfilePhotoScreen(profilePhotoUrl: URL?, onProfilePhotoChanged: @escaping () -> Void) {
+        path.appendScreen(.uploadProfilePhoto(profilePhotoUrl, onProfilePhotoChanged))
     }
 
     func goBack() {
@@ -78,20 +78,32 @@ enum Screen: Hashable {
          home,
          profile(User),
          loggedInUserProfile,
-         uploadProfilePhoto(URL?)
+         uploadProfilePhoto(URL?, (() -> Void))
 
     static func == (lhs: Screen, rhs: Screen) -> Bool {
         switch (lhs, rhs) {
         case (.signIn, .signIn),
             (.signUp, .signUp),
             (.home, .home),
-            (.loggedInUserProfile, .loggedInUserProfile),
-            (.uploadProfilePhoto, .uploadProfilePhoto):
+            (.loggedInUserProfile, .loggedInUserProfile):
             true
         case let (.profile(lhsUser), .profile(rhsUser)):
             lhsUser.id == rhsUser.id
+        case let(.uploadProfilePhoto(lhsURL, _), .uploadProfilePhoto(rhsUrl, _)):
+            lhsURL == rhsUrl
         default:
             false
+        }
+    }
+
+    func hash(into hasher: inout Hasher) {
+        switch self {
+        case .signIn: hasher.combine("signIn")
+        case .signUp: hasher.combine("signUp")
+        case .home: hasher.combine("home")
+        case let .profile(user): hasher.combine("profile_\(user)")
+        case .loggedInUserProfile: hasher.combine("loggedInUserProfile")
+        case let .uploadProfilePhoto(url, _): hasher.combine("uploadPhoto_\(url?.absoluteString ?? "")")
         }
     }
 }

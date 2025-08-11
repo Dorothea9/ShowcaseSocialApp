@@ -16,9 +16,13 @@ struct UploadProfilePhotoView: View {
     @State private var selectedImage: PhotosPickerItem?
     @State private var selectedImageData: Data?
 
-    init(profilePhotoUrl: URL?, services: HasAllServices) {
+    init(profilePhotoUrl: URL?, onProfilePhotoChanged: @escaping () -> Void, services: HasAllServices) {
         self._viewModel = StateObject(
-            wrappedValue: UploadProfilePhotoViewModel(profilePhotoUrl: profilePhotoUrl, services: services)
+            wrappedValue: UploadProfilePhotoViewModel(
+                profilePhotoUrl: profilePhotoUrl,
+                onProfilePhotoChanged: onProfilePhotoChanged,
+                services: services
+            )
         )
     }
 

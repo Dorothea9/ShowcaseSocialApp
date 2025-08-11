@@ -9,16 +9,18 @@ import Foundation
 
 @MainActor
 final class UploadProfilePhotoViewModel: ObservableObject {
-    typealias Services = HasProfilePhotoService
+    typealias Services = HasProfilePhotoService & HasAuthInfoStorageService
 
     @Published var profilePhotoUrl: URL?
     @Published var isLoading = false
     @Published var toastMessage: ToastMessage?
 
     private let services: Services
+    private var onProfilePhotoChanged: () -> Void
 
-    init(profilePhotoUrl: URL?, services: Services) {
+    init(profilePhotoUrl: URL?, onProfilePhotoChanged: @escaping () -> Void, services: Services) {
         self.profilePhotoUrl = profilePhotoUrl
+        self.onProfilePhotoChanged = onProfilePhotoChanged
         self.services = services
     }
 
@@ -32,7 +34,9 @@ final class UploadProfilePhotoViewModel: ObservableObject {
 
         do {
             let response = try await services.profilePhotoService.uploadProfilePhoto(imageData)
+            try services.authInfoStorageService.updateProfilePhotoUrlString(response.profilePhotoUrl)
             profilePhotoUrl = URL(string: Constants.baseURLString + response.profilePhotoUrl)
+            onProfilePhotoChanged()
             toastMessage = .success("Profile Photo Updated", message: "Your profile photo has been updated successfully!")
         } catch NetworkingError.failedToRefreshToken {
             return
