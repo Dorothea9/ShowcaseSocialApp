@@ -24,6 +24,6 @@ struct User: Identifiable, Codable, Hashable {
 
     var profilePhotoUrl: URL? {
         guard let profilePhotoURLString else { return nil }
-        return URL(string: profilePhotoURLString)
+        return URL(string: Constants.baseURLString + profilePhotoURLString)
     }
 }
